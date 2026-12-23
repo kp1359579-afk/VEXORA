@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100609">
+<title>VEXORA — INFERNO ROYALE</title>
+<style>
+:root{--bg:#090e1c;--panel:#111a2d;--cyan:#20d9e8;--violet:#8c70ff;--text:#edf4ff;--muted:#9aaac4;--line:#263651}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#17294a 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}.wrap{max-width:1150px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#090e1cdd;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}
+.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--muted);font-weight:600}
+.links{display:flex;gap:25px;color:#b9c6da;font-size:14px}.links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;border:1px solid var(--line);font-weight:750;gap:8px}
+.primary{background:linear-gradient(110deg,#13b9d7,#7165ed);border:0;color:white;box-shadow:0 8px 30px #20d9e82b}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{text-align:center;padding:110px 0 75px;position:relative}
+.eyebrow{display:inline-block;border:1px solid #20d9e844;background:#20d9e811;color:var(--cyan);padding:9px 15px;border-radius:30px;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(42px,8vw,82px);line-height:1.05;letter-spacing:-3px;margin:27px 0 20px}
+.gradient{background:linear-gradient(100deg,#fff 10%,#20d9e8 50%,#9b83ff 90%);background-clip:text;color:transparent}
+.hero p{max-width:720px;margin:0 auto 30px;color:var(--muted);font-size:clamp(16px,2.5vw,20px);line-height:1.8}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.section{padding:65px 0}.section-head{text-align:center;margin-bottom:30px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}
+h2{font-size:clamp(27px,4vw,39px);margin:12px 0}
+.sub{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:linear-gradient(145deg,#14213a,#0e1729);border:1px solid var(--line);border-radius:18px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#20d9e877}
+.symbol{width:43px;height:43px;border-radius:13px;background:#20d9e817;color:var(--cyan);display:grid;place-items:center;font-size:21px}
+.card h3{margin:17px 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.statusline{display:flex;align-items:center;gap:10px;color:#7ee5b3}
+.dot{width:9px;height:9px;border-radius:50%;background:#43d99b;box-shadow:0 0 14px #43d99b}
+pre{white-space:pre-wrap;background:#080e1a;border:1px solid var(--line);padding:16px;border-radius:12px;color:#a8e8ef;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:13px}
+.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#dashboard{scroll-margin-top:90px}
+input{width:100%;padding:13px;margin:10px 0;background:#080e1a;border:1px solid var(--line);border-radius:9px;color:white}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+.tablewrap{overflow:auto}.hidden{display:none}
+.cookie{position:fixed;bottom:15px;left:15px;right:15px;max-width:700px;margin:auto;z-index:20;background:#111a2df5;border:1px solid #536783;border-radius:17px;padding:18px;box-shadow:0 10px 50px #0009}
+.cookie p{color:#c2cce0;line-height:1.6;margin:0 0 13px}.cookie button{margin:4px}
+@media(max-width:760px){.links{display:none;position:absolute;top:70px;left:15px;right:15px;background:#111827;border:1px solid var(--line);border-radius:15px;padding:18px;flex-direction:column;gap:0}.links.open{display:flex}.links a{padding:13px}.menu{display:block}.nav>.primary{display:none}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.hero{padding:80px 0 55px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}}
+
+/* ===== VEXORA : INFERNO ROYALE THEME ===== */
+:root{
+ --bg:#090506;--panel:#170b0d;--cyan:#f0b94b;--violet:#e13a32;
+ --text:#fff4e8;--muted:#bda9a0;--line:#512126;
+ --gold:#f4c76b;--red:#e13a32;--orange:#ff762e;
+}
+body{
+ background:
+ radial-gradient(ellipse at 15% 10%,#51151b66,transparent 38%),
+ radial-gradient(ellipse at 85% 45%,#6b260d35,transparent 38%),
+ linear-gradient(145deg,#090506,#130709 55%,#080506);
+ color:var(--text);
+}
+header{
+ background:#0b0607eF;
+ border-bottom:1px solid #a94b3c55;
+ box-shadow:0 8px 35px #0008;
+}
+.brand{font-size:25px;letter-spacing:3px;color:#fff1d6}
+.brand span,.gradient{
+ background:linear-gradient(100deg,#fff2c9,#f4c76b,#ff762e,#d82c39);
+ background-clip:text;color:transparent;
+}
+.brand small{color:#d5a75b;letter-spacing:4px}
+.links{color:#d8c3b8}
+.links a:hover{color:var(--gold)}
+.btn{
+ border:1px solid #75402e;background:#1a0d0e;color:#ffe8c0;
+ border-radius:12px;transition:.25s;box-shadow:0 5px 18px #0005;
+}
+.btn:hover{
+ transform:translateY(-2px);border-color:var(--gold);
+ box-shadow:0 0 22px #e59b3d44;
+}
+.primary{
+ background:linear-gradient(115deg,#9d2028,#e34b2e 55%,#d99a36);
+ border:1px solid #f4c76b;color:#fff8e9;
+ box-shadow:0 8px 28px #d63b2938;
+}
+.primary:hover{box-shadow:0 0 28px #e99a3d77}
+.hero{padding-top:115px;padding-bottom:90px}
+.eyebrow{
+ border:1px solid #d99b4d88;background:#9d30201c;
+ color:#f4c76b;box-shadow:0 0 22px #a32c2222;
+}
+h1{letter-spacing:-2px;text-shadow:0 8px 40px #d53c2522}
+.kicker{color:#e8b65c}
+h2{color:#fff0dc}
+.card{
+ background:linear-gradient(145deg,#241013,#160a0c 70%,#1b0b0b);
+ border:1px solid #57272b;border-radius:17px;
+ box-shadow:0 12px 35px #0005;
+}
+.card:hover{
+ transform:translateY(-4px);border-color:#d69a4c;
+ box-shadow:0 14px 38px #a52b2630;
+}
+.symbol{
+ background:linear-gradient(145deg,#642027,#2b1112);
+ color:#f4c76b;border:1px solid #8b4936;
+}
+pre{
+ background:#0d0708;border-color:#6a3030;color:#f4c76b;
+}
+.statusline{color:#8ee0a9}
+.dot{box-shadow:0 0 14px #43d99b}
+input,select,textarea{
+ background:#0d0708!important;color:#fff0dc!important;
+ border:1px solid #633137!important;border-radius:10px;
+}
+input:focus,select:focus,textarea:focus{
+ outline:1px solid #e6b45b;box-shadow:0 0 15px #d78e3c33;
+}
+table th{color:#f4c76b}
+td,th{border-bottom:1px solid #482126}
+footer{border-top:1px solid #54252a}
+.cookie{
+ background:#1b0d0ff5;border-color:#a66a3d;
+ box-shadow:0 12px 45px #000b;
+}
+#control-center .section-head{margin-bottom:25px}
+#vx-panels{margin-top:18px}
+#vx-panels .btn{min-height:48px}
+#vx-form label{color:#f4c76b;font-weight:700}
+#vx-message{color:#e7bd77}
+#login,#app>.card{margin-bottom:16px}
+@media(max-width:760px){
+ .links{background:#170b0d;border-color:#673038}
+ .hero{padding-top:78px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">VEXORA<small>POWERED BY SATYA</small></a>
+<nav class="links" id="links">
+<a href="#home">Home</a><a href="#features">Features</a><a href="#docs">Docs</a><a href="#status">Status</a><a href="#dashboard">Dashboard</a><a href="#support">Support</a>
+</nav>
+<button class="menu" id="menu" aria-label="Open menu">☰</button>
+<a class="btn primary invite" href="#features">Explore Platform ↗</a>
+</div></header>
+
+<main>
+<section class="hero wrap" id="home">
+<div class="eyebrow">✦ VEXORA • INFERNO ROYALE</div>
+<h1>RULE YOUR<br><span class="gradient">REALM</span></h1>
+<p>One powerful platform for moderation, server protection, community tools and intelligent Discord management.</p>
+<div class="actions">
+<a class="btn primary" id="invite" href="#features">Add to Discord ↗</a>
+<a class="btn" href="#features">Explore Features ↓</a>
+</div>
+<p class="statusline" style="justify-content:center;font-size:13px;margin-top:24px"><span class="dot"></span><span id="heroStatus">Checking bot status...</span></p>
+</section>
+
+<section class="section wrap" id="features">
+<div class="section-head"><div class="kicker">BUILT FOR COMMUNITIES</div><h2>Everything in one place</h2><p class="sub">Tools to manage, protect and grow your Discord server.</p></div>
+<div class="grid">
+<div class="card"><div class="symbol">⌘</div><h3>Anti-Nuke</h3><p>Protection tools designed to help detect and respond to suspicious server activity.</p></div>
+<div class="card"><div class="symbol">⚖</div><h3>Moderation</h3><p>Warnings, moderation actions and server management commands.</p></div>
+<div class="card"><div class="symbol">◇</div><h3>Auto Moderation</h3><p>Configure automated moderation rules for your community.</p></div>
+<div class="card"><div class="symbol">✦</div><h3>Giveaways</h3><p>Manage community giveaways and participation.</p></div>
+<div class="card"><div class="symbol">↗</div><h3>Welcome System</h3><p>Welcome new members and configure onboarding features.</p></div>
+<div class="card"><div class="symbol">▣</div><h3>Tickets & Logs</h3><p>Organize support tickets and keep track of server events.</p></div>
+<div class="card"><div class="symbol">♫</div><h3>Music</h3><p>Music commands when the connected audio service is available.</p></div>
+<div class="card"><div class="symbol">⬆</div><h3>Levels & XP</h3><p>Track member activity with XP and leveling features.</p></div>
+<div class="card"><div class="symbol">♙</div><h3>Community Tools</h3><p>Useful utilities for an active and organized community.</p></div>
+</div>
+</section>
+
+<section class="section wrap" id="docs">
+<div class="section-head"><div class="kicker">GET STARTED</div><h2>Documentation</h2><p class="sub">Your command centre for the VEXORA Discord experience.</p></div>
+<div class="split">
+<div class="card"><h3>Invite the bot</h3><p class="sub">Use the Add to Discord button to open Discord's authorization page. Choose your server and review permissions.</p><a class="btn primary invite" href="#home">Add to Discord ↗</a></div>
+<div class="card"><h3>Command prefix</h3><p class="sub">The configured text command prefix is:</p><pre>_help</pre><p class="sub">Use the help command in a server where the bot is installed.</p></div>
+</div>
+</section>
+
+<section class="section wrap" id="status">
+<div class="section-head"><div class="kicker">LIVE MONITORING</div><h2>Service Status</h2><p class="sub">Live information from the bot process hosting this website.</p></div>
+<div class="grid">
+<div class="card"><div class="kicker">BOT CONNECTION</div><h2 id="statusBot">Checking...</h2><p class="sub">Discord gateway connection</p></div>
+<div class="card"><div class="kicker">CONNECTED SERVERS</div><h2 id="statusGuilds">—</h2><p class="sub">Servers visible to the bot</p></div>
+<div class="card"><div class="kicker">PROCESS UPTIME</div><h2 id="statusUptime">—</h2><p class="sub">Current process uptime</p></div>
+</div>
+</section>
+
+<section class="section wrap" id="dashboard">
+<div class="section-head"><div class="kicker">PRIVATE OWNER AREA</div><h2>Control Dashboard</h2><p class="sub">Sign in to view server and moderation information. This area is owner-password protected.</p></div>
+<div class="card" id="login">
+<h3>Owner Login</h3><form id="loginForm"><input id="password" type="password" placeholder="Dashboard password" required><button class="btn primary">Login securely</button></form><p id="loginError" class="sub"></p>
+</div>
+<div id="app" class="hidden">
+<button class="btn" id="logout">Logout</button>
+<div class="grid" style="margin-top:15px">
+<div class="card">Servers<h2 id="servers">0</h2></div><div class="card">Combined Members<h2 id="members">0</h2></div><div class="card">Tracked XP Users<h2 id="tracked">0</h2></div><div class="card">Warnings<h2 id="warnings">0</h2></div><div class="card">Server Premium<h2 id="premium">0</h2></div><div class="card">User Premium<h2 id="userPremium">0</h2></div>
+</div>
+<div class="card"><h3>Connected Servers</h3><div class="tablewrap"><table><thead><tr><th>Server</th><th>ID</th><th>Members</th></tr></thead><tbody id="guildRows"></tbody></table></div></div>
+<div class="card"><h3>Warning History</h3><div class="tablewrap"><table><thead><tr><th>Member ID</th><th>Reason</th><th>Moderator</th><th>Date</th><th>Server</th></tr></thead><tbody id="warningRows"></tbody></table></div></div>
+<div class="card"><h3>Premium Subscriptions</h3><div class="tablewrap"><table><thead><tr><th>Type</th><th>ID</th><th>Plan</th><th>Expiry</th></tr></thead><tbody id="premiumRows"></tbody></table></div></div>
+<p class="sub">Combined member count can include the same person in multiple servers.</p>
+</div>
+</section>
+
+
+<section class="section wrap" id="control-center" hidden>
+  <div class="section-head">
+    <p class="eyebrow">VEXORA CONTROL CENTER</p>
+    <h2>Server Settings</h2>
+    <p class="sub">Choose a server and configure its available bot features.</p>
+  </div>
+  <div class="card">
+    <label for="vx-server">Connected server</label>
+    <select id="vx-server" class="btn" style="width:100%;margin:10px 0"></select>
+    <div id="vx-panels" class="grid"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 id="vx-title">Select a feature</h3>
+    <p class="sub" id="vx-description">Choose one of the feature panels above.</p>
+    <div id="vx-form"></div>
+    <p id="vx-message" class="sub" aria-live="polite"></p>
+    <button class="btn primary" id="vx-save" type="button" hidden>Save Settings</button>
+  </div>
+</section>
+
+<section class="section wrap" id="support">
+<div class="section-head"><div class="kicker">WE'RE HERE TO HELP</div><h2>Support & Community</h2><p class="sub">Need help with setup or commands? Use the bot's help command in your Discord server. A support-server invite can be added here once configured.</p></div>
+<div class="card" style="text-align:center"><h3>ENTER THE INFERNO. COMMAND YOUR COMMUNITY.</h3><a class="btn primary" href="#docs">Read Getting Started ↗</a></div>
+</section>
+</main>
+
+<footer><div class="wrap footerrow"><div><b>VEXORA</b><br>INFERNO ROYALE • POWERED BY SATYA</div><div><a href="#home">Home</a> · <a href="#features">Features</a> · <a href="#docs">Docs</a> · <a href="#status">Status</a> · <a href="#support">Support</a></div><div>© VEXORA • POWERED BY SATYA</div></div></footer>
+
+<div class="cookie" id="cookie"><p>🍪 This website uses essential local storage to remember your cookie preference and keep your dashboard session working.</p><button class="btn" id="necessary">Necessary only</button><button class="btn primary" id="accept">Accept all</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+$('menu').onclick=()=>$('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+if(localStorage.getItem('satya-cookie-choice'))$('cookie').classList.add('hidden');
+['necessary','accept'].forEach(id=>$(id).onclick=()=>{localStorage.setItem('satya-cookie-choice',id);$('cookie').classList.add('hidden')});
+
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d}
+async function publicInfo(){
+ try{
+ const [s,c]=await Promise.all([api('/api/status'),api('/api/public-config')]);
+ $('heroStatus').textContent=s.online?'Bot online':'Bot offline';
+ $('statusBot').textContent=s.online?'Online':'Offline';
+ $('statusGuilds').textContent=s.guilds;
+ $('statusUptime').textContent=s.uptime;
+ if(c.clientId){const url='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(c.clientId)+'&scope=bot%20applications.commands';document.querySelectorAll('.invite').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener'})}
+ }catch(e){$('heroStatus').textContent='Status temporarily unavailable';$('statusBot').textContent='Unavailable'}
+}
+function cell(v){const td=document.createElement('td');td.textContent=v??'';return td}
+function row(target,values){const tr=document.createElement('tr');values.forEach(v=>tr.appendChild(cell(v)));target.appendChild(tr)}
+async function load(){
+ try{
+ const d=await api('/api/data');$('login').classList.add('hidden');$('app').classList.remove('hidden');
+ for(const k of ['servers','members','tracked','warnings','premium','userPremium'])$(k).textContent=d.stats[k];
+ $('guildRows').replaceChildren();d.guilds.forEach(g=>row($('guildRows'),[g.name,g.id,g.members]));
+ $('warningRows').replaceChildren();d.warningRows.forEach(w=>row($('warningRows'),[w.user,w.reason,w.moderator,w.date,w.guild]));
+ $('premiumRows').replaceChildren();d.premiumRows.forEach(p=>row($('premiumRows'),[p.type,p.id,p.plan,p.expiry]));
+ }catch(e){$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';await load()}catch(err){$('loginError').textContent=err.message}};
+$('logout').onclick=async()=>{await api('/logout',{method:'POST'});$('app').classList.add('hidden');$('login').classList.remove('hidden')};
+publicInfo();load();setInterval(publicInfo,30000);setInterval(()=>{if(!$('app').classList.contains('hidden'))load()},30000);
+
+// VEXORA dashboard settings interface
+(() => {
+  const root = document.getElementById("control-center");
+  if (!root) return;
+
+  const $ = id => document.getElementById(id);
+  const server = $("vx-server");
+  const panels = $("vx-panels");
+  const form = $("vx-form");
+  const save = $("vx-save");
+  const message = $("vx-message");
+  let currentPanel = "";
+  let currentData = null;
+
+  const definitions = {
+    "Anti-Nuke": {
+      description:"Detection and alert controls. This module does not apply automatic destructive punishments.",
+      fields:[
+        ["antiNukeEnabled","Enable Anti-Nuke","bool"],
+        ["antiBan","Anti-Ban","bool"],["antiKick","Anti-Kick","bool"],
+        ["antiBotAdd","Anti-Bot Add","bool"],
+        ["antiChannelCreate","Anti-Channel Create","bool"],
+        ["antiChannelDelete","Anti-Channel Delete","bool"],
+        ["antiChannelUpdate","Anti-Channel Update","bool"],
+        ["antiRoleCreate","Anti-Role Create","bool"],
+        ["antiRoleDelete","Anti-Role Delete","bool"],
+        ["antiRoleUpdate","Anti-Role Update","bool"],
+        ["antiEveryone","Mass Mention Detection","bool"],
+        ["antiEmojiCreate","Anti-Emoji Create","bool"],
+        ["antiEmojiUpdate","Anti-Emoji Update","bool"],
+        ["antiEmojiDelete","Anti-Emoji Delete","bool"],
+        ["antiWebhookCreate","Anti-Webhook Create","bool"],
+        ["antiWebhookUpdate","Anti-Webhook Update","bool"],
+        ["antiWebhookDelete","Anti-Webhook Delete","bool"],
+        ["antiServerUpdate","Anti-Server Update","bool"],
+        ["antiMemberUpdate","Anti-Member Update","bool"],
+        ["antiUnban","Anti-Unban","bool"],
+        ["antiPrune","Anti-Prune","bool"],
+        ["antiIntegration","Anti-Integration","bool"],
+        ["antiStickerCreate","Anti-Sticker Create","bool"],
+        ["antiStickerUpdate","Anti-Sticker Update","bool"],
+        ["antiStickerDelete","Anti-Sticker Delete","bool"],
+        ["antiGuildEventCreate","Anti-Event Create","bool"],
+        ["antiGuildEventUpdate","Anti-Event Update","bool"],
+        ["antiGuildEventDelete","Anti-Event Delete","bool"],
+        ["antiAutomodRuleCreate","Anti-AutoMod Rule Create","bool"],
+        ["antiAutomodRuleUpdate","Anti-AutoMod Rule Update","bool"],
+        ["antiAutomodRuleDelete","Anti-AutoMod Rule Delete","bool"],
+        ["antiBetrayEnabled","Anti-Betray","bool"],
+        ["antiUnverifiedEnabled","Anti-Unverified","bool"],
+        ["nightModeEnabled","Night Mode","bool"],
+        ["panicModeEnabled","Panic Mode","bool"],
+        ["logChannel","Alert / Log Channel","channel"]
+      ]
+    },
+    "Welcome System": {
+      description:"Configure welcome and goodbye messages.",
+      fields:[
+        ["welcomeEnabled","Welcome Enabled","bool"],
+        ["welcomeChannel","Welcome Channel","channel"],
+        ["welcomeMessage","Welcome Message","textarea"],
+        ["goodbyeEnabled","Goodbye Enabled","bool"],
+        ["goodbyeChannel","Goodbye Channel","channel"],
+        ["goodbyeMessage","Goodbye Message","textarea"]
+      ]
+    },
+    "Auto Moderation": {
+      description:"Anti-Spam and Anti-Link require an active Premium subscription.",
+      fields:[
+        ["antiSpam","Anti-Spam","bool"],
+        ["antiLink","Anti-Link","bool"]
+      ]
+    },
+    "Tickets & Logs": {
+      description:"Configure ticket logging and general event logs.",
+      fields:[
+        ["loggerEnabled","Logger Enabled","bool"],
+        ["logChannel","General Log Channel","channel"],
+        ["ticketLogChannel","Ticket Log Channel","channel"],
+        ["ticketStaffRole","Ticket Staff Role","role"],
+        ["ticketCategory","Ticket Category","category"]
+      ]
+    },
+    "Moderation": {
+      description:"Moderation commands and warning history are available in the bot. This panel does not change moderation permissions.",
+      fields:[]
+    },
+    "Giveaways": {
+      description:"Giveaway data is managed by the bot's giveaway commands. No unverified dashboard controls are shown.",
+      fields:[]
+    },
+    "Music": {
+      description:"Music playback depends on the connected Lavalink audio service. This panel does not claim playback is available.",
+      fields:[]
+    },
+    "Levels & XP": {
+      description:"XP and level data are tracked by the bot. These settings are currently read-only.",
+      fields:[]
+    },
+    "Community Tools": {
+      description:"Community utilities are available through bot commands. Only verified settings are shown here.",
+      fields:[]
+    }
+  };
+
+  async function request(url, options) {
+    const response = await fetch(url, {
+      credentials:"same-origin",
+      ...options,
+      headers:{"Content-Type":"application/json",...(options && options.headers || {})}
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Request failed");
+    return data;
+  }
+
+  function setMessage(text, error=false) {
+    message.textContent = text;
+    message.style.color = error ? "#ff8585" : "";
+  }
+
+  async function loadServers() {
+    const data = await request("/api/data");
+    server.replaceChildren();
+    for (const guild of data.guilds || []) {
+      const option = document.createElement("option");
+      option.value = guild.id;
+      option.textContent = guild.name;
+      server.append(option);
+    }
+    if (server.value) await loadServerSettings();
+  }
+
+  async function loadServerSettings() {
+    if (!server.value) return;
+    try {
+      currentData = await request("/api/settings?guildId="+encodeURIComponent(server.value));
+      setMessage(currentData.premium ? "Premium active on this server/account." : "No active Premium subscription detected.");
+      if (currentPanel) showPanel(currentPanel);
+    } catch (error) {
+      setMessage(error.message,true);
+    }
+  }
+
+  function addPanelButtons() {
+    panels.replaceChildren();
+    for (const name of Object.keys(definitions)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn";
+      button.textContent = name;
+      button.style.margin = "4px";
+      button.addEventListener("click", () => showPanel(name));
+      panels.append(button);
+    }
+  }
+
+  function showPanel(name) {
+    currentPanel = name;
+    const definition = definitions[name];
+    if (!definition) return;
+    $("vx-title").textContent = name;
+    $("vx-description").textContent = definition.description;
+    form.replaceChildren();
+
+    const settings = currentData?.settings || {};
+    for (const [key,label,type] of definition.fields) {
+      const wrap = document.createElement("div");
+      wrap.style.margin = "12px 0";
+      const title = document.createElement("label");
+      title.textContent = label;
+      title.style.display = "block";
+      wrap.append(title);
+
+      let input;
+      if (type === "bool") {
+        input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = settings[key] === true;
+        input.dataset.key = key;
+        input.style.marginTop = "8px";
+        if ((key === "antiSpam" || key === "antiLink") && !currentData.premium) {
+          input.disabled = true;
+          title.textContent += " (Premium required)";
+        }
+      } else if (type === "textarea") {
+        input = document.createElement("textarea");
+        input.value = settings[key] || "";
+        input.maxLength = 1000;
+        input.rows = 3;
+        input.dataset.key = key;
+        input.style.width = "100%";
+      } else {
+        input = document.createElement("select");
+        input.dataset.key = key;
+        input.style.width = "100%";
+        input.style.marginTop = "6px";
+        const blank = document.createElement("option");
+        blank.value = "";
+        blank.textContent = "— Not configured —";
+        input.append(blank);
+
+        const list = type === "channel" ? currentData.channels :
+          type === "role" ? currentData.roles : currentData.categories;
+
+        for (const item of list || []) {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = item.name;
+          input.append(option);
+        }
+        input.value = settings[key] || "";
+      }
+      wrap.append(input);
+      form.append(wrap);
+    }
+
+    save.hidden = definition.fields.length === 0;
+    if (!definition.fields.length) {
+      const note = document.createElement("p");
+      note.textContent = "No editable settings are currently verified for this feature.";
+      form.append(note);
+    }
+  }
+
+  save.addEventListener("click", async () => {
+    if (!server.value || !currentPanel) return;
+    const settings = {};
+    for (const input of form.querySelectorAll("[data-key]")) {
+      settings[input.dataset.key] = input.type === "checkbox" ? input.checked : input.value;
+    }
+    save.disabled = true;
+    setMessage("Saving settings...");
+    try {
+      await request("/api/settings", {
+        method:"POST",
+        body:JSON.stringify({guildId:server.value,settings})
+      });
+      setMessage("Settings saved successfully.");
+      await loadServerSettings();
+    } catch (error) {
+      setMessage(error.message,true);
+    } finally {
+      save.disabled = false;
+    }
+  });
+
+  server.addEventListener("change", loadServerSettings);
+
+  // Make existing feature cards open the corresponding control panel.
+  document.querySelectorAll("#features .card h3").forEach(heading => {
+    heading.style.cursor = "pointer";
+    heading.title = "Open settings";
+    heading.addEventListener("click", () => {
+      const name = heading.textContent.trim();
+      if (definitions[name]) {
+        root.hidden = false;
+        showPanel(name);
+        root.scrollIntoView({behavior:"smooth"});
+      }
+    });
+  });
+
+  // Show the settings center only after successful dashboard login.
+  const loginArea = document.getElementById("app");
+  if (loginArea) {
+    const observer = new MutationObserver(() => {
+      if (!loginArea.classList.contains("hidden")) {
+        root.hidden = false;
+        if (!server.options.length) loadServers().catch(e => setMessage(e.message,true));
+      } else {
+        root.hidden = true;
+      }
+    });
+    observer.observe(loginArea,{attributes:true,attributeFilter:["class"]});
+  }
+
+  addPanelButtons();
+})();
+
+</script>
+</body></html>
