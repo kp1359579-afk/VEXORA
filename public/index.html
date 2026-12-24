@@ -204,7 +204,21 @@ footer{border-top:1px solid #54252a}
 <div class="grid" style="margin-top:15px">
 <div class="card">Servers<h2 id="servers">0</h2></div><div class="card">Combined Members<h2 id="members">0</h2></div><div class="card">Tracked XP Users<h2 id="tracked">0</h2></div><div class="card">Warnings<h2 id="warnings">0</h2></div><div class="card">Server Premium<h2 id="premium">0</h2></div><div class="card">User Premium<h2 id="userPremium">0</h2></div>
 </div>
-<div class="card"><h3>Connected Servers</h3><div class="tablewrap"><table><thead><tr><th>Server</th><th>ID</th><th>Members</th></tr></thead><tbody id="guildRows"></tbody></table></div></div>
+<div class="card" id="myServers">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h3>My Servers</h3><p class="sub">All Discord servers connected to VEXORA.</p></div>
+    <button class="btn primary" id="refreshGuilds" type="button">↻ Refresh</button>
+  </div>
+  <input id="serverSearch" type="search" placeholder="Search server name or ID..." style="width:100%;margin:12px 0">
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Server</th><th>Server ID</th><th>Members</th><th>Actions</th></tr></thead>
+      <tbody id="guildRows"></tbody>
+    </table>
+  </div>
+  <p class="sub" id="serverCount">Loading servers...</p>
+  <p class="sub">Join Server generates a temporary, single-use invite. The bot needs Create Instant Invite permission.</p>
+</div>
 <div class="card"><h3>Warning History</h3><div class="tablewrap"><table><thead><tr><th>Member ID</th><th>Reason</th><th>Moderator</th><th>Date</th><th>Server</th></tr></thead><tbody id="warningRows"></tbody></table></div></div>
 <div class="card"><h3>Premium Subscriptions</h3><div class="tablewrap"><table><thead><tr><th>Type</th><th>ID</th><th>Plan</th><th>Expiry</th></tr></thead><tbody id="premiumRows"></tbody></table></div></div>
 <p class="sub">Combined member count can include the same person in multiple servers.</p>
@@ -262,15 +276,111 @@ async function publicInfo(){
 }
 function cell(v){const td=document.createElement('td');td.textContent=v??'';return td}
 function row(target,values){const tr=document.createElement('tr');values.forEach(v=>tr.appendChild(cell(v)));target.appendChild(tr)}
+let allGuilds = [];
+
+function renderGuilds(){
+ const target = $("guildRows");
+ const query = $("serverSearch").value.trim().toLowerCase();
+ target.replaceChildren();
+
+ const filtered = allGuilds.filter(g =>
+   g.name.toLowerCase().includes(query) || g.id.includes(query)
+ );
+
+ filtered.forEach(g => {
+   const tr = document.createElement("tr");
+
+   const nameCell = document.createElement("td");
+   const nameWrap = document.createElement("div");
+   nameWrap.style.display = "flex";
+   nameWrap.style.alignItems = "center";
+   nameWrap.style.gap = "9px";
+
+   if(g.icon){
+     const img = document.createElement("img");
+     img.src = g.icon;
+     img.alt = "";
+     img.width = 34;
+     img.height = 34;
+     img.style.borderRadius = "50%";
+     img.onerror = () => img.remove();
+     nameWrap.appendChild(img);
+   }
+
+   const name = document.createElement("strong");
+   name.textContent = g.name;
+   nameWrap.appendChild(name);
+   nameCell.appendChild(nameWrap);
+
+   const idCell = cell(g.id);
+   const memberCell = cell(Number(g.members).toLocaleString("en-IN"));
+   const actionCell = document.createElement("td");
+
+   const copy = document.createElement("button");
+   copy.className = "btn";
+   copy.type = "button";
+   copy.textContent = "Copy ID";
+   copy.onclick = async () => {
+     try {
+       await navigator.clipboard.writeText(g.id);
+       copy.textContent = "Copied!";
+       setTimeout(() => copy.textContent = "Copy ID", 1600);
+     } catch {
+       copy.textContent = "Copy unavailable";
+     }
+   };
+
+   const join = document.createElement("button");
+   join.className = "btn primary";
+   join.type = "button";
+   join.style.marginLeft = "5px";
+   join.textContent = "Join Server";
+   join.onclick = async () => {
+     join.disabled = true;
+     join.textContent = "Creating...";
+     try {
+       const result = await api("/api/server-invite", {
+         method:"POST",
+         body:JSON.stringify({guildId:g.id})
+       });
+       window.open(result.invite, "_blank", "noopener");
+       join.textContent = "Invite opened";
+     } catch(e) {
+       alert(e.message);
+       join.textContent = "Join Server";
+     } finally {
+       join.disabled = false;
+     }
+   };
+
+   actionCell.append(copy, join);
+   tr.append(nameCell, idCell, memberCell, actionCell);
+   target.appendChild(tr);
+ });
+
+ $("serverCount").textContent =
+   "Showing " + filtered.length + " of " + allGuilds.length + " servers";
+}
+
 async function load(){
  try{
  const d=await api('/api/data');$('login').classList.add('hidden');$('app').classList.remove('hidden');
  for(const k of ['servers','members','tracked','warnings','premium','userPremium'])$(k).textContent=d.stats[k];
- $('guildRows').replaceChildren();d.guilds.forEach(g=>row($('guildRows'),[g.name,g.id,g.members]));
+ allGuilds = d.guilds || [];
+ renderGuilds();
  $('warningRows').replaceChildren();d.warningRows.forEach(w=>row($('warningRows'),[w.user,w.reason,w.moderator,w.date,w.guild]));
  $('premiumRows').replaceChildren();d.premiumRows.forEach(p=>row($('premiumRows'),[p.type,p.id,p.plan,p.expiry]));
  }catch(e){$('app').classList.add('hidden');$('login').classList.remove('hidden')}
 }
+$('serverSearch').addEventListener('input', renderGuilds);
+$('refreshGuilds').onclick=async()=>{
+ $('refreshGuilds').disabled=true;
+ $('refreshGuilds').textContent='Refreshing...';
+ await load();
+ $('refreshGuilds').disabled=false;
+ $('refreshGuilds').textContent='↻ Refresh';
+};
+
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';await load()}catch(err){$('loginError').textContent=err.message}};
 $('logout').onclick=async()=>{await api('/logout',{method:'POST'});$('app').classList.add('hidden');$('login').classList.remove('hidden')};
 publicInfo();load();setInterval(publicInfo,30000);setInterval(()=>{if(!$('app').classList.contains('hidden'))load()},30000);
