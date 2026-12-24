@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vexora",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "BACKEND_ORIGIN": "https://commerce-owners-chronic-contains.trycloudflare.com"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/login",
+      "/logout"
+    ]
+  }
+}
